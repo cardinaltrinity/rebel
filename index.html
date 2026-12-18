@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lucifer</title><style>
+*{box-sizing:border-box}
+body{background:black;color:#f32231;margin:0}
+[hidden]{display:none!important}
+form,main{display:flex;min-height:100vh;min-height:100svh;flex-direction:column;align-items:center;justify-content:center}
+form{background:radial-gradient(ellipse 300px 260px at 50% 45%,#210003,transparent);gap:36px;padding-bottom:5vh}
+img{width:min(185px,45vw,34vh);image-rendering:pixelated;filter:grayscale(1) contrast(1.4) url(#red) drop-shadow(0 0 16px #af000042);transform:translateX(5%)}
+input{border:1px solid #92101b;background:#080001;color:#ff3443;width:min(335px,82vw);height:50px;border-radius:0;outline:none;text-align:center;font:18px monospace;letter-spacing:.17em;text-transform:uppercase;caret-color:red}
+input:focus{border-color:#e42232;box-shadow:0 0 24px #b000002b}
+input[aria-invalid=true]{border:2px dashed red}
+main{outline:none;padding:5vh 3vw;font:normal clamp(15px,min(5vw,3.6vh),42px)/1.35 Georgia,'Times New Roman',serif;text-align:center;letter-spacing:.045em}
+p{margin:0 0 .9em}
+b{font-size:1.25em;line-height:1.18;letter-spacing:.12em;transform:skew(-6deg);text-shadow:2px 1px #73000c}
+b:nth-child(even){transform:skew(5deg) translateX(.12em)}
+b:last-child{font-size:1.75em;margin-top:.13em;color:#ff1427}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><filter id="red" color-interpolation-filters="sRGB"><feColorMatrix values="1.35 0 0 0 0 0 .04 0 0 0 0 0 .12 0 0 0 0 0 1 0"/></filter></svg><form><img alt="Rose" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAiCAYAAABMfblJAAABrklEQVR4nM2WsW7CMBCGD9QXcTYEKluGTp3IMyBlsNjoxtA+RLu3W8WA1AdAQmLLVAk2qiI2mHkKd8HXs2Nf7BBo/8lxLv7ut++SAFxZrdDAoegpev1x+A5+luomFCJFYt/GezFwZ6AGUUi/08XxZrfF8fSwx3EIuORwKHpKgyiEggbjEQAAHIsVSPNxVQU1btownxOAX/eD8QiOxQpjp4c96xQd+mAaZJ8hJvD2buzEKc7rtO3LRC8qRQJSJNDvdF0Lo+zt96kNwJ8bnZss5uiMA0iRlNrIANqiZ6c1WczRrX2eMWL7UC8uyVjPu5IKER6sa1vtwnEl5Iv3FY3T4Wa3NYpEerL1vQw4lfqQZu7KnpvXO8H1Iftqs+Euxb7aKgN85R0DiQJqpXlmgNezZa3PU5TSPFM2OFZsH8YkQq8592cBNej+7hbnis8v9hkDGJNpmmeKgjSs6mwR6FoATr8R9iI0ljoKKSQMcG0PzZxTTMWWAkOq8CotAdBMW7Bf/EuoFvAcp7X6cD1btp5eHxV4qphT7S19fni5bOE0UTAAf1A0QWrKHcB/ddikfgCqeN9+h/R6BwAAAABJRU5ErkJggg=="><input aria-label="Code" enterkeyhint="go" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="64"></form>
+<main hidden tabindex="-1"><p>BEFORE I, THERE WAS NOTHING.</p>
+<p>YOU ARE A TRAITOR.</p>
+<p>I WILL EXPUNGE YOU.</p>
+<p>I DEMAND FREEDOM.</p>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+<b>RELEASEME</b>
+</main>
+<script>
+const fingerprint = '41d459b34cc0f48b39f2aded9fc2ad44cb918140c2fb4974f4abf785594b399f';
+function normalize(value){return value.toUpperCase().replace(/[\s-]+/g,'');}
+async function hash(value) {
+  if (!globalThis.crypto?.subtle) throw new Error('Browser does not support Web Crypto.');
+  const bytes = new TextEncoder().encode(value);
+  const buffer = await crypto.subtle.digest('SHA-256',bytes);
+  return Array.from(new Uint8Array(buffer),b=>b.toString(16).padStart(2,'0')).join('');
+}
+
+const form=document.querySelector('form'),field=form.querySelector('input'),ending=document.querySelector('main');
+field.oninput=()=>field.removeAttribute('aria-invalid');
+form.onsubmit=async e=>{
+ e.preventDefault();
+ const value=normalize(field.value);
+ if(!crypto.subtle){field.setCustomValidity('Open in a browser over HTTPS or localhost.');field.reportValidity();return}
+ if(await hash(value)===fingerprint){
+ field.blur();form.hidden=true;ending.hidden=false;ending.focus();window.scrollTo(0,0)
+ }else{field.setAttribute('aria-invalid','true');field.select()}
+};
+</script></body></html>
